@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="미러링, 자동 스크롤, 글자 크기 조절을 지원하는 로컬 텔레프롬프터">
+<title>Uno Prompter</title>
+<style>
+:root{color-scheme:dark;--bg:#141618;--panel:#1d2023;--text:#f2f4f5;--muted:#b1b7bd;--border:#40464d;--accent:#b7db8c;--accent-ink:#17200e;--size:64px;--line:1.6;--width:82%}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}button,input,textarea{font:inherit}button{min-height:42px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);padding:9px 14px;cursor:pointer;white-space:nowrap}button:hover{border-color:var(--muted)}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:750}.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-bottom:1px solid var(--border)}h1{font-size:19px;letter-spacing:-.5px;margin:0}h1 span{color:var(--muted);font-size:12px;font-weight:450;margin-left:12px}.top-actions{display:flex;gap:8px}.workspace{min-height:0;display:grid;grid-template-columns:310px minmax(0,1fr)}aside{display:flex;flex-direction:column;gap:16px;padding:22px;border-right:1px solid var(--border);min-height:0;background:var(--panel)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.section-head label{font-weight:700;font-size:15px}.small{font-size:12px;color:var(--muted);line-height:1.6}textarea{resize:none;flex:1;min-height:120px;width:100%;border:1px solid var(--border);border-radius:8px;padding:14px;background:var(--bg);color:var(--text);font-size:15px;line-height:1.8}textarea::placeholder{color:var(--muted)}.file-actions{display:flex;gap:8px}.file-actions button{flex:1;font-size:13px}.stage-wrap{position:relative;min-height:0;background:#080909;color:#f9faf8;overflow:hidden}.stage{height:100%;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;outline:none}.stage::-webkit-scrollbar{display:none}.script{width:var(--width);margin:0 auto;padding:0;transform:scaleX(1);transform-origin:center center}.script.mirror-x{transform:scaleX(-1)}.script.mirror-y{transform:scaleY(-1)}.script.mirror-x.mirror-y{transform:scale(-1,-1)}.stage.vertical{transform:scaleY(-1)}.stage.vertical .script{transform:scaleY(-1)}.stage.vertical .script.mirror-x{transform:scale(-1,-1)}.script-text{white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;font-size:var(--size);line-height:var(--line);font-weight:650;letter-spacing:-.025em}.spacer-top{height:calc(var(--stage-height,500px)*.3)}.spacer-bottom{height:calc(var(--stage-height,500px)*.7)}.guide{position:absolute;top:30%;left:14px;color:#b7db8c;font-size:25px;line-height:1;pointer-events:none;z-index:1}.guide.right{left:auto;right:14px}.stage-note{position:absolute;top:14px;right:16px;color:#acb4ba;font-size:11px;pointer-events:none}.toolbar{padding:14px 24px 12px;border-top:1px solid var(--border);background:var(--panel);display:grid;gap:12px}.transport{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.transport #play{min-width:112px}.status{font-size:13px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}.sliders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.control label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.control output{color:var(--text);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--accent);margin:10px 0 0;height:18px;cursor:pointer}.keys{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted)}kbd{font:inherit;border:1px solid var(--border);border-radius:4px;padding:1px 4px}details{font-size:12px;color:var(--muted)}details p{margin:8px 0 0;line-height:1.6}.notice{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 32px);padding:12px 18px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);z-index:10;box-shadow:0 8px 30px #0005}.notice[hidden]{display:none}body.focus aside,body.focus header,body.focus .sliders,body.focus .keys,body.focus details{display:none}body.focus .workspace{grid-template-columns:1fr}body.focus .toolbar{padding:10px 16px}body.focus .app{grid-template-rows:minmax(0,1fr) auto}body.focus .stage-note{display:none}.progress{height:2px;background:var(--border);border-radius:2px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--accent)}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f4f5f5;--panel:#e9ecec;--text:#202528;--muted:#515c64;--border:#a0aaaf;--accent:#4c6d2d;--accent-ink:#f8fbf3}}
+@media(max-width:900px){.workspace{grid-template-columns:245px minmax(0,1fr)}aside{padding:16px}.sliders{gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}h1 span{display:none}.keys{flex-wrap:wrap}}
+@media(max-width:640px){header{padding:12px 14px}h1{font-size:16px}.top-actions button{font-size:12px;padding:8px 10px}.workspace{grid-template-columns:1fr;grid-template-rows:150px minmax(0,1fr)}aside{padding:10px 14px;gap:8px;border-right:none;border-bottom:1px solid var(--border)}.file-actions,aside>.small{display:none}textarea{min-height:70px;padding:8px 12px;font-size:13px}.section-head label{font-size:12px}.toolbar{padding:10px 14px;gap:8px}.transport{gap:6px}.transport button{font-size:12px;padding:8px 10px;min-height:38px}.transport #play{min-width:90px}.status{font-size:11px}.keys,details{display:none}.control label{font-size:11px}.sliders{gap:8px 16px}input[type=range]{margin-top:4px}.guide{left:5px;font-size:18px}.guide.right{right:5px}.stage-note{display:none}body.focus .workspace{grid-template-rows:minmax(0,1fr)}}
+@media(max-height:550px) and (min-width:641px){header{padding:8px 18px}.toolbar{padding:8px 18px}.keys,details{display:none}aside{padding:12px;gap:8px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>Uno Prompter<span>대본에 집중하는 촬영 도구</span></h1><div class="top-actions"><button id="focus" aria-pressed="false">촬영 모드</button><button id="fullscreen">전체화면</button></div></header>
+<main class="workspace">
+<aside aria-label="대본 편집">
+<div class="section-head"><label for="editor">대본</label><span id="save-status" class="small" role="status">이 기기에 저장</span></div>
+<textarea id="editor" spellcheck="false" placeholder="촬영할 대본을 붙여 넣으세요." aria-describedby="privacy"></textarea>
+<div class="file-actions"><button id="import">TXT 불러오기</button><button id="export">TXT 저장</button><input type="file" id="file" accept=".txt,text/plain" hidden></div>
+<div id="privacy" class="small">대본은 이 브라우저에만 저장돼요.<br>서버로 전송하지 않습니다.</div>
+</aside>
+<section class="stage-wrap" aria-label="프롬프터 화면">
+<div class="stage-note">읽는 위치는 양옆 표시를 맞춰주세요</div><span class="guide" aria-hidden="true">▸</span><span class="guide right" aria-hidden="true">◂</span>
+<div id="stage" class="stage" tabindex="0" aria-label="대본 미리보기. 스페이스로 재생 또는 일시정지"><div id="script" class="script"><div class="spacer-top"></div><div id="script-text" class="script-text"></div><div class="spacer-bottom"></div></div></div>
+</section>
+</main>
+<footer class="toolbar" aria-label="프롬프터 조작">
+<div class="transport"><button id="play" class="primary" aria-label="자동 스크롤 재생">재생</button><button id="reset">처음으로</button><button id="mirror" aria-pressed="false">좌우 미러링</button><button id="vertical" aria-pressed="false">상하 반전</button><button id="exit-focus" hidden>편집으로</button><span id="status" class="status" role="status">준비</span></div>
+<div class="progress" role="progressbar" aria-label="대본 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress"></span></div>
+<div class="sliders">
+<div class="control"><label for="speed">스크롤 속도 <output id="speed-value" for="speed">40 px/s</output></label><input id="speed" type="range" min="5" max="200" step="5" value="40"></div>
+<div class="control"><label for="font">글자 크기 <output id="font-value" for="font">64 px</output></label><input id="font" type="range" min="24" max="160" step="2" value="64"></div>
+<div class="control"><label for="line">줄 간격 <output id="line-value" for="line">1.6</output></label><input id="line" type="range" min="1.2" max="2.4" step="0.1" value="1.6"></div>
+<div class="control"><label for="width">대본 너비 <output id="width-value" for="width">82 %</output></label><input id="width" type="range" min="40" max="94" step="2" value="82"></div>
+</div>
+<div class="keys"><span><kbd>Space</kbd> 재생/정지 &nbsp; <kbd>↑</kbd><kbd>↓</kbd> 속도 &nbsp; <kbd>←</kbd><kbd>→</kbd> 대본 이동</span><span><kbd>M</kbd> 미러링 &nbsp; <kbd>F</kbd> 전체화면 &nbsp; <kbd>H</kbd> 촬영 모드 &nbsp; <kbd>Home</kbd> 처음으로</span></div>
+<details><summary>프롬프터 연결 방법</summary><p>프롬프터를 보조 모니터로 연결하고, 이 창을 해당 화면으로 옮긴 뒤 전체화면을 켜세요. 거울에 글자가 뒤집혀 보이면 좌우 미러링을 켜세요. 촬영 모드는 편집창과 설정을 숨깁니다. Esc를 누르면 촬영 모드에서 나올 수 있어요.</p></details>
+</footer>
+</div>
+<div id="notice" class="notice" role="status" hidden></div>
+<script>
+'use strict';
+(() => {
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'uno-prompter:v1';
+const example = '안녕하세요.\nUno Prompter입니다.\n\n왼쪽에 촬영할 대본을 붙여 넣으세요.\n\n아래에서 글자 크기와 스크롤 속도를 조절하고,\n재생 버튼을 누르면 대본이 천천히 올라갑니다.\n\n프롬프터 거울에 비춰 사용할 때는\n좌우 미러링을 켜주세요.\n\n대본을 편안하게 읽을 수 있도록\n줄 간격과 화면 너비도 조절할 수 있어요.\n\n준비되셨다면, 촬영을 시작해볼까요?';
+const defaults = {text:example,speed:40,font:64,line:1.6,width:82,mirror:false,vertical:false};
+let settings = {...defaults}, playing = false, frame = 0, lastTime = null, position = 0, saveTimer = null, toastTimer = null, wakeLock = null, wakeRequest = 0;
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if (saved && typeof saved === 'object') {
+    if(typeof saved.text === 'string') settings.text = saved.text;
+    for(const [key,min,max] of [['speed',5,200],['font',24,160],['line',1.2,2.4],['width',40,94]]) {
+      if(typeof saved[key] === 'number' && Number.isFinite(saved[key])) settings[key]=Math.max(min,Math.min(max,saved[key]));
+    }
+    settings.mirror = saved.mirror === true; settings.vertical = saved.vertical === true;
+  }
+} catch { $('save-status').textContent='저장된 설정을 읽지 못했어요'; }
+function notify(message){$('notice').textContent=message;$('notice').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('notice').hidden=true,4000);}
+function save(){clearTimeout(saveTimer);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));$('save-status').textContent='자동 저장됨';}catch{$('save-status').textContent='자동 저장 불가';notify('자동 저장이 차단됐어요. TXT 저장으로 대본을 보관해주세요.');}}
+function scheduleSave(){ $('save-status').textContent='저장 중';clearTimeout(saveTimer);saveTimer=setTimeout(save,250); }
+function maxScroll(){return Math.max(0,$('stage').scrollHeight-$('stage').clientHeight);}
+function updateProgress(){const max=maxScroll(),percent=max?Math.round($('stage').scrollTop/max*100):0;$('progress').style.width=percent+'%';document.querySelector('.progress').setAttribute('aria-valuenow',String(percent));$('status').textContent=(!settings.text.trim()?'대본을 입력하세요':playing?'재생 중':percent===100?'대본 끝':'준비')+' · '+percent+'%';}
+function applySettings(){
+  for(const key of ['speed','font','line','width']) $(key).value=String(settings[key]);
+  $('speed-value').textContent=settings.speed+' px/s';$('font-value').textContent=settings.font+' px';$('line-value').textContent=settings.line.toFixed(1);$('width-value').textContent=settings.width+' %';
+  document.documentElement.style.setProperty('--size',settings.font+'px');document.documentElement.style.setProperty('--line',String(settings.line));document.documentElement.style.setProperty('--width',settings.width+'%');
+  $('script').classList.toggle('mirror-x',settings.mirror);$('stage').classList.toggle('vertical',settings.vertical);
+  $('mirror').setAttribute('aria-pressed',String(settings.mirror));$('vertical').setAttribute('aria-pressed',String(settings.vertical));
+  $('play').disabled=!settings.text.trim();updateProgress();
+}
+async function requestWakeLock(){const request=++wakeRequest;if(!('wakeLock' in navigator)||document.hidden)return;try{const lock=await navigator.wakeLock.request('screen');if(!playing||request!==wakeRequest){await lock.release();return;}wakeLock=lock;lock.addEventListener('release',()=>{if(wakeLock===lock)wakeLock=null;});}catch{/* Optional browser capability. */}}
+function pause(){playing=false;cancelAnimationFrame(frame);lastTime=null;++wakeRequest;if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}$('play').textContent='재생';$('play').setAttribute('aria-label','자동 스크롤 재생');updateProgress();}
+function tick(now){if(!playing)return;if(lastTime!==null){position+=settings.speed*Math.min((now-lastTime)/1000,.1);$('stage').scrollTop=position;if(position>=maxScroll()){position=maxScroll();$('stage').scrollTop=position;pause();return;}}lastTime=now;updateProgress();frame=requestAnimationFrame(tick);}
+function togglePlay(){if(playing){pause();return;}if(!settings.text.trim())return;if($('stage').scrollTop>=maxScroll()-1){position=0;$('stage').scrollTop=0;}else position=$('stage').scrollTop;playing=true;lastTime=null;$('play').textContent='일시정지';$('play').setAttribute('aria-label','자동 스크롤 일시정지');requestWakeLock();frame=requestAnimationFrame(tick);updateProgress();}
+function reset(){pause();position=0;$('stage').scrollTop=0;updateProgress();}
+function updateText(text){pause();settings.text=text;$('editor').value=text;$('script-text').textContent=text;position=0;$('stage').scrollTop=0;applySettings();scheduleSave();}
+function toggleMirror(){settings.mirror=!settings.mirror;applySettings();save();}
+function toggleFocus(force){const on=typeof force==='boolean'?force:!document.body.classList.contains('focus');document.body.classList.toggle('focus',on);$('focus').setAttribute('aria-pressed',String(on));$('exit-focus').hidden=!on;}
+async function toggleFullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else{toggleFocus(true);notify('이 브라우저는 전체화면을 지원하지 않아 촬영 모드로 전환했어요.');}}catch{notify('전체화면을 사용할 수 없어요. 브라우저 전체화면 기능을 이용해주세요.');}}
+$('editor').value=settings.text;$('script-text').textContent=settings.text;applySettings();
+$('editor').addEventListener('input',event=>updateText(event.target.value));
+for(const key of ['speed','font','line','width']) $(key).addEventListener('input',event=>{const oldMax=maxScroll(),ratio=oldMax?$('stage').scrollTop/oldMax:0;settings[key]=Number(event.target.value);applySettings();if(key!=='speed'){position=ratio*maxScroll();$('stage').scrollTop=position;updateProgress();}scheduleSave();});
+$('play').addEventListener('click',togglePlay);$('reset').addEventListener('click',reset);$('mirror').addEventListener('click',toggleMirror);$('vertical').addEventListener('click',()=>{settings.vertical=!settings.vertical;applySettings();save();});$('focus').addEventListener('click',()=>toggleFocus());$('exit-focus').addEventListener('click',()=>toggleFocus(false));$('fullscreen').addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'전체화면 종료':'전체화면';});
+// Manual movement uses logical scroll coordinates, including mirrored displays.
+$('stage').addEventListener('wheel',()=>{if(playing)pause();},{passive:true});$('stage').addEventListener('touchstart',()=>{if(playing)pause();},{passive:true});$('stage').addEventListener('scroll',()=>{if(!playing)position=$('stage').scrollTop;updateProgress();},{passive:true});
+new ResizeObserver(()=>{$('stage').style.setProperty('--stage-height',$('stage').clientHeight+'px');position=Math.min(position,maxScroll());updateProgress();}).observe($('stage'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+window.addEventListener('pagehide',save);
+document.addEventListener('keydown',event=>{
+  const target=event.target;if(target instanceof HTMLElement && (target.closest('textarea,input,select')||target.isContentEditable))return;
+  if(event.ctrlKey||event.metaKey||event.altKey)return;
+  // Let focused buttons retain normal Space/Enter activation.
+  if(event.code==='Space'&&target instanceof HTMLElement&&target.closest('button,summary'))return;
+  switch(event.code){
+    case 'Space':event.preventDefault();togglePlay();break;
+    case 'Home':event.preventDefault();reset();break;
+    case 'ArrowUp':case 'ArrowDown':event.preventDefault();settings.speed=Math.max(5,Math.min(200,settings.speed+(event.code==='ArrowUp'?5:-5)));applySettings();scheduleSave();break;
+    case 'ArrowLeft':case 'ArrowRight':event.preventDefault();pause();$('stage').scrollTop+=(event.code==='ArrowRight'?1:-1)*$('stage').clientHeight*.25;position=$('stage').scrollTop;updateProgress();break;
+    case 'KeyM':toggleMirror();break;
+    case 'KeyF':toggleFullscreen();break;
+    case 'KeyH':toggleFocus();break;
+    case 'Escape':toggleFocus(false);break;
+  }
+});
+$('import').addEventListener('click',()=>$('file').click());$('file').addEventListener('change',async event=>{const file=event.target.files[0];if(!file)return;if(file.size>2*1024*1024){notify('2MB 이하의 TXT 파일을 선택해주세요.');event.target.value='';return;}if(!/\.txt$/i.test(file.name)){notify('TXT 파일을 선택해주세요.');event.target.value='';return;}try{const text=await file.text();if(settings.text!==example&&settings.text.trim()&&!confirm('현재 대본을 선택한 파일로 바꿀까요?'))return;updateText(text);notify('대본을 불러왔어요.');}catch{notify('파일을 읽지 못했어요. UTF-8 TXT 파일을 확인해주세요.');}finally{event.target.value='';}});
+$('export').addEventListener('click',()=>{const blob=new Blob(['\ufeff'+settings.text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='프롬프터-대본.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+})();
+</script>
+</body>
+</html>
